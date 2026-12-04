@@ -1,4 +1,4 @@
-// 1.20.1	2026-12-03T21:13:00.9132508	Item Models: pathtoimmortals
+// 1.20.1	2026-12-03T22:21:14.2117528	Item Models: pathtoimmortals
 9480f18509f80178b48b7fb86735552d1b7be92a assets/pathtoimmortals/models/item/basic_boots.json
 30e5af0fa70b0dccf24c77685025d6fcc3c04603 assets/pathtoimmortals/models/item/basic_chestplate.json
 cdf5cb69ec10de02d65e95bf04d2ccc7011696b5 assets/pathtoimmortals/models/item/basic_helmet.json
@@ -25,6 +25,10 @@ ed636e70ff2d2264fe3e55f13ecc06f19657b177 assets/pathtoimmortals/models/item/divi
 58fe7023aeff566292d2c69be9f39c617cccb626 assets/pathtoimmortals/models/item/divine_human_grade_leggings.json
 a86c90005a6e446f0f018ee02ddc4056dcb8003a assets/pathtoimmortals/models/item/divine_human_saber.json
 997fe9df5dcc0c329f1b9c729a46ecf06f434327 assets/pathtoimmortals/models/item/divine_iron.json
+9c02e00ef3bc65162b527b40f1893a417b85920a assets/pathtoimmortals/models/item/elite_knight_boots.json
+2529dc4afe6afb24e2b024707c5f148536679dfc assets/pathtoimmortals/models/item/elite_knight_chestplate.json
+de8543a03beeb0636447e705957d093e53a497b8 assets/pathtoimmortals/models/item/elite_knight_helmet.json
+521b2fffd3c73c0e9c8a941ac62604993e8b7c42 assets/pathtoimmortals/models/item/elite_knight_leggings.json
 d8bb3adffc0020782394d7d55f9dce8f22bfffb4 assets/pathtoimmortals/models/item/eves_blues.json
 d05262b71660401e148830acb89173725d7ea2ac assets/pathtoimmortals/models/item/eves_blues_carpet.json
 cf8f9f0d315d0c37fc93f04918e50985a468b20c assets/pathtoimmortals/models/item/fae_rose_bush.json

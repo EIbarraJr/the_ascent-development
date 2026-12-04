@@ -121,6 +121,12 @@ public class ModItemModelProvider extends ItemModelProvider {
         simpleItem(ModItems.KNIGHT_CHESTPLATE);
         simpleItem(ModItems.KNIGHT_LEGGINGS);
         simpleItem(ModItems.KNIGHT_BOOTS);
+        //ELITE KNIGHT
+        simpleItem(ModItems.ELITE_KNIGHT_HELMET);
+        simpleItem(ModItems.ELITE_KNIGHT_CHESTPLATE);
+        simpleItem(ModItems.ELITE_KNIGHT_LEGGINGS);
+        simpleItem(ModItems.ELITE_KNIGHT_BOOTS);
+
 
         wallItem(ModBlocks.LIGHT_DIVINE_BRICK_WALL, ModBlocks.LIGHT_DIVINE_BRICK);
         wallItem(ModBlocks.LIGHT_DIVINE_BRICK_RUNIC_WALL, ModBlocks.LIGHT_DIVINE_BRICK_RUNIC);

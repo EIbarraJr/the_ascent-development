@@ -16,6 +16,7 @@ import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.client.extensions.common.IClientItemExtensions;
+import net.minecraftforge.registries.ForgeRegistries;
 import org.jetbrains.annotations.NotNull;
 import software.bernie.geckolib.animatable.GeoItem;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
@@ -198,7 +199,15 @@ public class StatArmorItems extends ArmorItem implements GeoItem {
     }
 
     private PlayState predicate(AnimationState animationState) {
-        animationState.getController().setAnimation(RawAnimation.begin().then("idle", Animation.LoopType.LOOP));
+        var itemId = ForgeRegistries.ITEMS.getKey(this);
+
+        if (itemId != null &&
+                itemId.getPath().equals("elite_knight_chestplate")) {
+            animationState.getController().setAnimation(SWAY);
+        } else {
+            animationState.getController().setAnimation(IDLE);
+        }
+
         return PlayState.CONTINUE;
     }
 
@@ -211,6 +220,10 @@ public class StatArmorItems extends ArmorItem implements GeoItem {
     public AnimatableInstanceCache getAnimatableInstanceCache() {
         return cache;
     }
+
+    private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("idle");
+
+    private static final RawAnimation SWAY = RawAnimation.begin().thenLoop("sway");
 
     @Override
     public void appendHoverText(ItemStack stack,

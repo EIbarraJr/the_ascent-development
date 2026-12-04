@@ -386,6 +386,19 @@ public class ModItems {
     public static final RegistryObject<Item> KNIGHT_BOOTS = ITEMS.register("knight_soldier_boots",
             () -> new StatArmorItems(ModArmorMaterials.DIVINE_EARTH_METAL, ArmorItem.Type.BOOTS, new Item.Properties(),
                     6.0, 5.0, 0.11, 2, 0.05, 0.0, 0.0,  0.0, 0.1, KnightArmorRenderer::new));
+    //ELITE KNIGHT
+    public static final RegistryObject<Item> ELITE_KNIGHT_HELMET = ITEMS.register("elite_knight_helmet",
+            () -> new StatArmorItems(ModArmorMaterials.DIVINE_EARTH_METAL, ArmorItem.Type.HELMET, new Item.Properties(),
+                    6.0, 5.0, 0.0, 2, 0.05, 0.0, 0.0,  0.1, 0.0, EliteKnightArmorRenderer::new));
+    public static final RegistryObject<Item> ELITE_KNIGHT_CHESTPLATE = ITEMS.register("elite_knight_chestplate",
+            () -> new StatArmorItems(ModArmorMaterials.DIVINE_EARTH_METAL, ArmorItem.Type.CHESTPLATE, new Item.Properties(),
+                    6.0, 5.0, 0.0, 3, 0.05, 0.0, 0.1,  0.0, 0.0, EliteKnightArmorRenderer::new));
+    public static final RegistryObject<Item> ELITE_KNIGHT_LEGGINGS = ITEMS.register("elite_knight_leggings",
+            () -> new StatArmorItems(ModArmorMaterials.DIVINE_EARTH_METAL, ArmorItem.Type.LEGGINGS, new Item.Properties(),
+                    6.0, 5.0, 0.0, 3, 0.05, 0.15, 0.0,  0.0, 0.0, EliteKnightArmorRenderer::new));
+    public static final RegistryObject<Item> ELITE_KNIGHT_BOOTS = ITEMS.register("elite_knight_boots",
+            () -> new StatArmorItems(ModArmorMaterials.DIVINE_EARTH_METAL, ArmorItem.Type.BOOTS, new Item.Properties(),
+                    6.0, 5.0, 0.11, 2, 0.05, 0.0, 0.0,  0.0, 0.1, EliteKnightArmorRenderer::new));
 
     private static Item.Properties scrollProps(){
         return new Item.Properties().stacksTo(16);

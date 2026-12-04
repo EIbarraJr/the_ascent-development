@@ -127,6 +127,11 @@
   "item.pathtoimmortals.knight_soldier_chestplate": "Knight Chestplate",
   "item.pathtoimmortals.knight_soldier_leggings": "Knight Leggings",
   "item.pathtoimmortals.knight_soldier_boots": "Knight Boots",
+  //ELITE KNIGHT
+  "item.pathtoimmortals.elite_knight_helmet": "Elite Knight Helmet",
+  "item.pathtoimmortals.elite_knight_chestplate": "Elite Knight Chestplate",
+  "item.pathtoimmortals.elite_knight_leggings": "Elite Knight Leggings",
+  "item.pathtoimmortals.elite_knight_boots": "Elite Knight Boots",
 
   //BLOCKS
   "block.pathtoimmortals.infused_jade_block": "Infused Jade Block",
