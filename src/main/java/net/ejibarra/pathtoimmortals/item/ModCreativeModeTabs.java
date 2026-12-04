@@ -118,6 +118,26 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.DIVINE_HUMAN_GRADE_BOOTS.get());
                         output.accept(ModItems.DIVINE_HUMAN_GRADE_SABER.get());
                         output.accept(ModItems.DIVINE_HUMAN_GRADE_SHIELD.get());
+                        //Basic
+                        output.accept(ModItems.BASIC_HELMET.get());
+                        output.accept(ModItems.BASIC_CHESTPLATE.get());
+                        output.accept(ModItems.BASIC_LEGGINGS.get());
+                        output.accept(ModItems.BASIC_BOOTS.get());
+                        //Infantry Unit
+                        output.accept(ModItems.INFANTRY_HELMET.get());
+                        output.accept(ModItems.INFANTRY_CHESTPLATE.get());
+                        output.accept(ModItems.INFANTRY_LEGGINGS.get());
+                        output.accept(ModItems.INFANTRY_BOOTS.get());
+                        //Squire
+                        output.accept(ModItems.SQUIRE_HELMET.get());
+                        output.accept(ModItems.SQUIRE_CHESTPLATE.get());
+                        output.accept(ModItems.SQUIRE_LEGGINGS.get());
+                        output.accept(ModItems.SQUIRE_BOOTS.get());
+                        //Knight Unit
+                        output.accept(ModItems.KNIGHT_HELMET.get());
+                        output.accept(ModItems.KNIGHT_CHESTPLATE.get());
+                        output.accept(ModItems.KNIGHT_LEGGINGS.get());
+                        output.accept(ModItems.KNIGHT_BOOTS.get());
 
                         //ORES
                         output.accept(ModBlocks.JADE_ORE.get());

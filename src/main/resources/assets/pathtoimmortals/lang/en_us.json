@@ -107,6 +107,26 @@
   "item.pathtoimmortals.divine_human_grade_boots": "Divine Human Grade Boots",
   "item.pathtoimmortals.divine_human_saber": "Divine Human Grade Saber",
   "item.pathtoimmortals.divine_human_grade_shield": "Divine Human Grade Shield",
+  //BASIC UNIT
+  "item.pathtoimmortals.basic_helmet": "Basic Helmet",
+  "item.pathtoimmortals.basic_chestplate": "Basic Chestplate",
+  "item.pathtoimmortals.basic_leggings": "Basic Leggings",
+  "item.pathtoimmortals.basic_boots": "Basic Boots",
+  //INFANTRY UNIT
+  "item.pathtoimmortals.standard_infantry_helmet": "Standard Helmet",
+  "item.pathtoimmortals.standard_infantry_chestplate": "Standard Chestplate",
+  "item.pathtoimmortals.standard_infantry_leggings": "Standard Leggings",
+  "item.pathtoimmortals.standard_infantry_boots": "Standard Boots",
+  //SQUIRE
+  "item.pathtoimmortals.squire_helmet": "Squire Helmet",
+  "item.pathtoimmortals.squire_chestplate": "Squire Chestplate",
+  "item.pathtoimmortals.squire_leggings": "Squire Leggings",
+  "item.pathtoimmortals.squire_boots": "Squire Boots",
+  //KNIGHT UNIT
+  "item.pathtoimmortals.knight_soldier_helmet": "Knight Helmet",
+  "item.pathtoimmortals.knight_soldier_chestplate": "Knight Chestplate",
+  "item.pathtoimmortals.knight_soldier_leggings": "Knight Leggings",
+  "item.pathtoimmortals.knight_soldier_boots": "Knight Boots",
 
   //BLOCKS
   "block.pathtoimmortals.infused_jade_block": "Infused Jade Block",

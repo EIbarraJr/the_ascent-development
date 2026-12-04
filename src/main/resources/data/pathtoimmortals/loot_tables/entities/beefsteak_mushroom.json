@@ -20,16 +20,16 @@
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
-                "min": 3.0,
-                "max": 5.0
+                "min": 1.0,
+                "max": 2.0
               }
             },
             {
-              "function": "minecraft:looting_enchant",
+              "function": "minecraft:looting_enchant",//setting any looting to 0 will force a set count directly to values defined
               "count": {
                 "type": "minecraft:uniform",
                 "min": 0.0,
-                "max": 1.0
+                "max": 0.0
               }
             }
           ]

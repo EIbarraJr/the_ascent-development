@@ -101,6 +101,26 @@ public class ModItemModelProvider extends ItemModelProvider {
         simpleItem(ModItems.DIVINE_HUMAN_GRADE_LEGGINGS);
         simpleItem(ModItems.DIVINE_HUMAN_GRADE_BOOTS);
         handheldItem(ModItems.DIVINE_HUMAN_GRADE_SABER);
+        //BASIC UNIT
+        simpleItem(ModItems.BASIC_HELMET);
+        simpleItem(ModItems.BASIC_CHESTPLATE);
+        simpleItem(ModItems.BASIC_LEGGINGS);
+        simpleItem(ModItems.BASIC_BOOTS);
+        //INFANTRY UNIT
+        simpleItem(ModItems.INFANTRY_HELMET);
+        simpleItem(ModItems.INFANTRY_CHESTPLATE);
+        simpleItem(ModItems.INFANTRY_LEGGINGS);
+        simpleItem(ModItems.INFANTRY_BOOTS);
+        //SQUIRE
+        simpleItem(ModItems.SQUIRE_HELMET);
+        simpleItem(ModItems.SQUIRE_CHESTPLATE);
+        simpleItem(ModItems.SQUIRE_LEGGINGS);
+        simpleItem(ModItems.SQUIRE_BOOTS);
+        //KNIGHT UNIT
+        simpleItem(ModItems.KNIGHT_HELMET);
+        simpleItem(ModItems.KNIGHT_CHESTPLATE);
+        simpleItem(ModItems.KNIGHT_LEGGINGS);
+        simpleItem(ModItems.KNIGHT_BOOTS);
 
         wallItem(ModBlocks.LIGHT_DIVINE_BRICK_WALL, ModBlocks.LIGHT_DIVINE_BRICK);
         wallItem(ModBlocks.LIGHT_DIVINE_BRICK_RUNIC_WALL, ModBlocks.LIGHT_DIVINE_BRICK_RUNIC);

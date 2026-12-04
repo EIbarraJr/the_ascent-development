@@ -3,10 +3,7 @@ package net.ejibarra.pathtoimmortals.item;
 import net.ejibarra.pathtoimmortals.PathToImmortals;
 import net.ejibarra.pathtoimmortals.block.ModBlocks;
 import net.ejibarra.pathtoimmortals.entity.ModEntities;
-import net.ejibarra.pathtoimmortals.item.client.DivineEarthArmorRenderer;
-import net.ejibarra.pathtoimmortals.item.client.HumanGradeArmorRenderer;
-import net.ejibarra.pathtoimmortals.item.client.MediumHumanGradeArmorRenderer;
-import net.ejibarra.pathtoimmortals.item.client.UpperHumanGradeArmorRenderer;
+import net.ejibarra.pathtoimmortals.item.client.*;
 import net.ejibarra.pathtoimmortals.item.custom.*;
 import net.ejibarra.pathtoimmortals.network.packet.AbilityType;
 import net.minecraft.world.item.ArmorItem;
@@ -337,6 +334,58 @@ public class ModItems {
 
     public static final RegistryObject<Item> HUMAN_GRADE_PAXEL = ITEMS.register("human_grade_paxel",
             () -> new PaxelItem(ModToolTiers.Jaded_Iron, 5, -2.8f, new Item.Properties().durability(4096)));
+    //BASIC UNIT ARMORY
+    public static final RegistryObject<Item> BASIC_HELMET = ITEMS.register("basic_helmet",
+            () -> new StatArmorItems(ModArmorMaterials.DIVINE_EARTH_METAL, ArmorItem.Type.HELMET, new Item.Properties(),
+                    6.0, 5.0, 0.0, 2, 0.05, 0.0, 0.0,  0.1, 0.0, BasicUnitArmorRenderer::new));
+    public static final RegistryObject<Item> BASIC_CHESTPLATE = ITEMS.register("basic_chestplate",
+            () -> new StatArmorItems(ModArmorMaterials.DIVINE_EARTH_METAL, ArmorItem.Type.CHESTPLATE, new Item.Properties(),
+                    6.0, 5.0, 0.0, 3, 0.05, 0.0, 0.1,  0.0, 0.0, BasicUnitArmorRenderer::new));
+    public static final RegistryObject<Item> BASIC_LEGGINGS = ITEMS.register("basic_leggings",
+            () -> new StatArmorItems(ModArmorMaterials.DIVINE_EARTH_METAL, ArmorItem.Type.LEGGINGS, new Item.Properties(),
+                    6.0, 5.0, 0.0, 3, 0.05, 0.15, 0.0,  0.0, 0.0, BasicUnitArmorRenderer::new));
+    public static final RegistryObject<Item> BASIC_BOOTS = ITEMS.register("basic_boots",
+            () -> new StatArmorItems(ModArmorMaterials.DIVINE_EARTH_METAL, ArmorItem.Type.BOOTS, new Item.Properties(),
+                    6.0, 5.0, 0.11, 2, 0.05, 0.0, 0.0,  0.0, 0.1, BasicUnitArmorRenderer::new));
+    //INFANTRY UNIT
+    public static final RegistryObject<Item> INFANTRY_HELMET = ITEMS.register("standard_infantry_helmet",
+            () -> new StatArmorItems(ModArmorMaterials.DIVINE_EARTH_METAL, ArmorItem.Type.HELMET, new Item.Properties(),
+                    6.0, 5.0, 0.0, 2, 0.05, 0.0, 0.0,  0.1, 0.0, InfantryUnitArmorRenderer::new));
+    public static final RegistryObject<Item> INFANTRY_CHESTPLATE = ITEMS.register("standard_infantry_chestplate",
+            () -> new StatArmorItems(ModArmorMaterials.DIVINE_EARTH_METAL, ArmorItem.Type.CHESTPLATE, new Item.Properties(),
+                    6.0, 5.0, 0.0, 3, 0.05, 0.0, 0.1,  0.0, 0.0, InfantryUnitArmorRenderer::new));
+    public static final RegistryObject<Item> INFANTRY_LEGGINGS = ITEMS.register("standard_infantry_leggings",
+            () -> new StatArmorItems(ModArmorMaterials.DIVINE_EARTH_METAL, ArmorItem.Type.LEGGINGS, new Item.Properties(),
+                    6.0, 5.0, 0.0, 3, 0.05, 0.15, 0.0,  0.0, 0.0, InfantryUnitArmorRenderer::new));
+    public static final RegistryObject<Item> INFANTRY_BOOTS = ITEMS.register("standard_infantry_boots",
+            () -> new StatArmorItems(ModArmorMaterials.DIVINE_EARTH_METAL, ArmorItem.Type.BOOTS, new Item.Properties(),
+                    6.0, 5.0, 0.11, 2, 0.05, 0.0, 0.0,  0.0, 0.1, InfantryUnitArmorRenderer::new));
+    //SQUIRE
+    public static final RegistryObject<Item> SQUIRE_HELMET = ITEMS.register("squire_helmet",
+            () -> new StatArmorItems(ModArmorMaterials.DIVINE_EARTH_METAL, ArmorItem.Type.HELMET, new Item.Properties(),
+                    6.0, 5.0, 0.0, 2, 0.05, 0.0, 0.0,  0.1, 0.0, SquireArmorRenderer::new));
+    public static final RegistryObject<Item> SQUIRE_CHESTPLATE = ITEMS.register("squire_chestplate",
+            () -> new StatArmorItems(ModArmorMaterials.DIVINE_EARTH_METAL, ArmorItem.Type.CHESTPLATE, new Item.Properties(),
+                    6.0, 5.0, 0.0, 3, 0.05, 0.0, 0.1,  0.0, 0.0, SquireArmorRenderer::new));
+    public static final RegistryObject<Item> SQUIRE_LEGGINGS = ITEMS.register("squire_leggings",
+            () -> new StatArmorItems(ModArmorMaterials.DIVINE_EARTH_METAL, ArmorItem.Type.LEGGINGS, new Item.Properties(),
+                    6.0, 5.0, 0.0, 3, 0.05, 0.15, 0.0,  0.0, 0.0, SquireArmorRenderer::new));
+    public static final RegistryObject<Item> SQUIRE_BOOTS = ITEMS.register("squire_boots",
+            () -> new StatArmorItems(ModArmorMaterials.DIVINE_EARTH_METAL, ArmorItem.Type.BOOTS, new Item.Properties(),
+                    6.0, 5.0, 0.11, 2, 0.05, 0.0, 0.0,  0.0, 0.1, SquireArmorRenderer::new));
+    //KNIGHT UNIT
+    public static final RegistryObject<Item> KNIGHT_HELMET = ITEMS.register("knight_soldier_helmet",
+            () -> new StatArmorItems(ModArmorMaterials.DIVINE_EARTH_METAL, ArmorItem.Type.HELMET, new Item.Properties(),
+                    6.0, 5.0, 0.0, 2, 0.05, 0.0, 0.0,  0.1, 0.0, KnightArmorRenderer::new));
+    public static final RegistryObject<Item> KNIGHT_CHESTPLATE = ITEMS.register("knight_soldier_chestplate",
+            () -> new StatArmorItems(ModArmorMaterials.DIVINE_EARTH_METAL, ArmorItem.Type.CHESTPLATE, new Item.Properties(),
+                    6.0, 5.0, 0.0, 3, 0.05, 0.0, 0.1,  0.0, 0.0, KnightArmorRenderer::new));
+    public static final RegistryObject<Item> KNIGHT_LEGGINGS = ITEMS.register("knight_soldier_leggings",
+            () -> new StatArmorItems(ModArmorMaterials.DIVINE_EARTH_METAL, ArmorItem.Type.LEGGINGS, new Item.Properties(),
+                    6.0, 5.0, 0.0, 3, 0.05, 0.15, 0.0,  0.0, 0.0, KnightArmorRenderer::new));
+    public static final RegistryObject<Item> KNIGHT_BOOTS = ITEMS.register("knight_soldier_boots",
+            () -> new StatArmorItems(ModArmorMaterials.DIVINE_EARTH_METAL, ArmorItem.Type.BOOTS, new Item.Properties(),
+                    6.0, 5.0, 0.11, 2, 0.05, 0.0, 0.0,  0.0, 0.1, KnightArmorRenderer::new));
 
     private static Item.Properties scrollProps(){
         return new Item.Properties().stacksTo(16);
