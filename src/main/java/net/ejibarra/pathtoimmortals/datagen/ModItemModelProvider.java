@@ -10,6 +10,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraftforge.client.model.generators.ItemModelBuilder;
 import net.minecraftforge.client.model.generators.ItemModelProvider;
 import net.minecraftforge.client.model.generators.ModelFile;
+import net.minecraftforge.client.model.generators.loaders.ItemLayerModelBuilder;
 import net.minecraftforge.common.data.ExistingFileHelper;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -116,6 +117,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         simpleItem(ModItems.SQUIRE_CHESTPLATE);
         simpleItem(ModItems.SQUIRE_LEGGINGS);
         simpleItem(ModItems.SQUIRE_BOOTS);
+        empowerableItem(ModItems.JADED_SWORD);
         //KNIGHT UNIT
         simpleItem(ModItems.KNIGHT_HELMET);
         simpleItem(ModItems.KNIGHT_CHESTPLATE);
@@ -260,6 +262,24 @@ public class ModItemModelProvider extends ItemModelProvider {
         return withExistingParent(item.getId().getPath(),
                 new ResourceLocation("item/handheld")).texture("layer0",
                 new ResourceLocation(PathToImmortals.MOD_ID,"item/" + item.getId().getPath()));
+    }
+    private ItemModelBuilder empowerableItem(RegistryObject<Item> item) {
+        String name = item.getId().getPath();
+
+        ItemModelBuilder activeModel = withExistingParent(
+                name + "_active",
+                mcLoc("item/handheld"))
+                .texture("layer0", modLoc("item/" + name))
+                .texture("layer1", modLoc("item/" + name + "_glow"))
+                .customLoader(ItemLayerModelBuilder::begin)
+                .emissive(15, 15, 1)
+                .end();
+
+        return handheldItem(item)
+                .override()
+                .predicate(modLoc("empowered"), 1.0F)
+                .model(activeModel)
+                .end();
     }
     private ItemModelBuilder saplingItem(RegistryObject<Block> item) {
         return withExistingParent(item.getId().getPath(),

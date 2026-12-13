@@ -3,6 +3,10 @@ package net.ejibarra.pathtoimmortals.item.custom;
 import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
 import net.ejibarra.pathtoimmortals.attributes.ModAttributes;
+import net.ejibarra.pathtoimmortals.item.empowerment.EmpowerableWeapon;
+import net.ejibarra.pathtoimmortals.item.empowerment.EmpowermentStats;
+import net.ejibarra.pathtoimmortals.item.empowerment.WeaponEmpowermentManager;
+import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.Attribute;
@@ -14,9 +18,11 @@ import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.Tier;
 
 import java.nio.charset.StandardCharsets;
+import java.util.Locale;
 import java.util.UUID;
 
-public class StatSwordItems extends SwordItem {
+public class StatSwordItems extends SwordItem implements EmpowerableWeapon {
+    private final EmpowermentStats empowermentStats;
     // extra bonuses (on top of vanilla base from SwordItem)
     private final double extraDamage;       // flat +damage (ADDITION)
     private final double damagePercent;     // +% total damage (0.05 = +5%, MULTIPLY_TOTAL)
@@ -27,13 +33,22 @@ public class StatSwordItems extends SwordItem {
     private final double critDamage; // 0.50 = +50% damage on crit (so 1.5x total)
 
     public StatSwordItems(Tier tier,
-                         int baseDamageBonus, float baseAttackSpeed,
-                         Item.Properties props,
-                         double extraDamage, double damagePercent,
-                         double extraAtkSpeed, double atkSpeedPercent,
-                         double moveSpeedWhileHeld,
+                          int baseDamageBonus, float baseAttackSpeed,
+                          Item.Properties props,
+                          double extraDamage, double damagePercent,
+                          double extraAtkSpeed, double atkSpeedPercent,
+                          double moveSpeedWhileHeld,
                           double critChance, double critDamage) {
+        this(tier, baseDamageBonus, baseAttackSpeed, props, extraDamage, damagePercent,
+                extraAtkSpeed, atkSpeedPercent, moveSpeedWhileHeld, critChance, critDamage, EmpowermentStats.NONE);
+    }
+
+    public StatSwordItems(Tier tier, int baseDamageBonus, float baseAttackSpeed,
+                          Item.Properties props, double extraDamage, double damagePercent,
+                          double extraAtkSpeed, double atkSpeedPercent, double moveSpeedWhileHeld,
+                          double critChance, double critDamage, EmpowermentStats empowermentStats) {
         super(tier, baseDamageBonus, baseAttackSpeed, props);
+        this.empowermentStats = empowermentStats;
         this.extraDamage = extraDamage;
         this.damagePercent = damagePercent;
         this.extraAtkSpeed = extraAtkSpeed;
@@ -49,6 +64,24 @@ public class StatSwordItems extends SwordItem {
 
     @Override
     public Multimap<Attribute, AttributeModifier> getDefaultAttributeModifiers(EquipmentSlot slot) {
+        return buildModifiers(slot, EmpowermentStats.NONE);
+    }
+
+    @Override
+    public EmpowermentStats getEmpowermentStats() {
+        return empowermentStats;
+    }
+
+    @Override
+    public Multimap<Attribute, AttributeModifier> getAttributeModifiers(EquipmentSlot slot, ItemStack stack) {
+        return buildModifiers(slot, WeaponEmpowermentManager.isEmpowered(stack)
+                ? empowermentStats : EmpowermentStats.NONE);
+    }
+
+    private Multimap<Attribute, AttributeModifier> buildModifiers(EquipmentSlot slot, EmpowermentStats bonus) {
+        double damagePercent = this.damagePercent + bonus.damagePercent();
+        double critChance = this.critChance + bonus.critChance();
+        double critDamage = this.critDamage + bonus.critDamage();
         // Start from vanilla SwordItem’s base modifiers (damage & attack speed)
         Multimap<Attribute, AttributeModifier> base = super.getDefaultAttributeModifiers(slot);
         if (slot != EquipmentSlot.MAINHAND) return base;
@@ -126,107 +159,150 @@ public class StatSwordItems extends SwordItem {
     @Override
     public void appendHoverText(ItemStack stack,
                                 @org.jetbrains.annotations.Nullable net.minecraft.world.level.Level level,
-                                java.util.List<net.minecraft.network.chat.Component> tooltip,
+                                java.util.List<Component> tooltip,
                                 net.minecraft.world.item.TooltipFlag flag) {
-        // Header
-        tooltip.add(net.minecraft.network.chat.Component.translatable("tooltip.pathtoimmortals.weapon_stats")
-                .withStyle(net.minecraft.ChatFormatting.GOLD));
+
+        boolean empowerable = supportsEmpowerment();
+        boolean active = WeaponEmpowermentManager.isEmpowered(stack);
+
+        EmpowermentStats bonus = active
+                ? empowermentStats : EmpowermentStats.NONE;
+
+        double currentDamagePercent = damagePercent + bonus.damagePercent();
+        double currentCritChance = critChance + bonus.critChance();
+        double currentCritDamage = critDamage + bonus.critDamage();
+
+        tooltip.add(Component.translatable("tooltip.pathtoimmortals.weapon_stats")
+                .withStyle(ChatFormatting.GOLD));
+
+        if (empowerable) {
+            tooltip.add(Component.translatable(active
+                            ? "tooltip.pathtoimmortals.empowerment.active"
+                            : "tooltip.pathtoimmortals.empowerment.idle")
+                    .withStyle(active ? ChatFormatting.GREEN : ChatFormatting.GRAY));
+
+            tooltip.add(Component.translatable(active
+                                    ? "tooltip.pathtoimmortals.empowerment.deactivate"
+                                    : "tooltip.pathtoimmortals.empowerment.activate",
+                            Component.keybind("key.pathtoimmortals.weapon_empowerment"))
+                    .withStyle(ChatFormatting.AQUA));
+        }
 
         boolean showDetails = true;
         try {
-            // client-only helper; safe inside try
             showDetails = net.minecraft.client.gui.screens.Screen.hasAltDown();
         } catch (Throwable ignored) {}
 
         if (!showDetails) {
-            // Compact lines (only show non-zero bonuses)
-            /*if (extraDamage != 0.0)
-                tooltip.add(net.minecraft.network.chat.Component.translatable(
-                                "tooltip.pathtoimmortals.attack_damage", fmt(extraDamage))//
-                        .withStyle(net.minecraft.ChatFormatting.RED));
-
-            if (damagePercent != 0.0)
-                tooltip.add(net.minecraft.network.chat.Component.translatable(
-                                "tooltip.pathtoimmortals.attack_damage_percent", pct(damagePercent))
-                        .withStyle(net.minecraft.ChatFormatting.RED));
-
-            if (extraAtkSpeed != 0.0)
-                tooltip.add(coloredLine(fmtSigned(extraAtkSpeed) + " " +
-                        Component.translatable("tooltip.pathtoimmortals.attack_speed"), net.minecraft.ChatFormatting.BLUE));
-
-            if (atkSpeedPercent != 0.0)
-                tooltip.add(coloredLine(fmtSignedPercent(atkSpeedPercent) + " " +
-                        Component.translatable("tooltip.pathtoimmortals.attack_speed_percent"), net.minecraft.ChatFormatting.BLUE));
-
-            if (moveSpeedWhileHeld != 0.0)
-                tooltip.add(coloredLine(fmtSignedPercent(moveSpeedWhileHeld) + " " +
-                        Component.translatable("tooltip.pathtoimmortals.move_speed_while_held"), net.minecraft.ChatFormatting.DARK_AQUA));*/
-
-            // Hint
-            tooltip.add(net.minecraft.network.chat.Component.translatable("tooltip.pathtoimmortals.hold_alt")
-                    .withStyle(net.minecraft.ChatFormatting.DARK_GRAY));
+            tooltip.add(Component.translatable("tooltip.pathtoimmortals.hold_alt")
+                    .withStyle(ChatFormatting.DARK_GRAY));
             return;
         }
 
-        // Detailed view
         if (extraDamage != 0.0) {
-            tooltip.add(net.minecraft.network.chat.Component.translatable(
+            tooltip.add(Component.translatable(
                             "tooltip.pathtoimmortals.attack_damage_detail", fmt(extraDamage))
-                    .withStyle(net.minecraft.ChatFormatting.RED));
+                    .withStyle(ChatFormatting.RED));
         }
-        if (damagePercent != 0.0) {
-            tooltip.add(net.minecraft.network.chat.Component.translatable(
-                            "tooltip.pathtoimmortals.attack_damage_percent_detail", pct(damagePercent))
-                    .withStyle(net.minecraft.ChatFormatting.RED));
+
+        if (currentDamagePercent != 0.0) {
+            tooltip.add(Component.translatable(
+                            "tooltip.pathtoimmortals.attack_damage_percent_detail",
+                            pct(currentDamagePercent))
+                    .withStyle(ChatFormatting.RED));
         }
+
         if (extraAtkSpeed != 0.0) {
-            tooltip.add(net.minecraft.network.chat.Component.translatable(
-                            "tooltip.pathtoimmortals.attack_speed_detail", fmtSigned(extraAtkSpeed))
-                    .withStyle(net.minecraft.ChatFormatting.BLUE));
+            tooltip.add(Component.translatable(
+                            "tooltip.pathtoimmortals.attack_speed_detail",
+                            fmtSigned(extraAtkSpeed))
+                    .withStyle(ChatFormatting.BLUE));
         }
+
         if (atkSpeedPercent != 0.0) {
-            tooltip.add(net.minecraft.network.chat.Component.translatable(
-                            "tooltip.pathtoimmortals.attack_speed_percent_detail", fmtSignedPercent(atkSpeedPercent))
-                    .withStyle(net.minecraft.ChatFormatting.BLUE));
+            tooltip.add(Component.translatable(
+                            "tooltip.pathtoimmortals.attack_speed_percent_detail",
+                            fmtSignedPercent(atkSpeedPercent))
+                    .withStyle(ChatFormatting.BLUE));
         }
+
         if (moveSpeedWhileHeld != 0.0) {
-            tooltip.add(net.minecraft.network.chat.Component.translatable(
-                            "tooltip.pathtoimmortals.move_speed_while_held_detail", fmtSignedPercent(moveSpeedWhileHeld))
-                    .withStyle(net.minecraft.ChatFormatting.DARK_AQUA));
-        }
-        if (critChance != 0.0) {
-            tooltip.add(net.minecraft.network.chat.Component.translatable(
-                            "tooltip.pathtoimmortals.crit_chance_detail", pct(critChance))
-                    .withStyle(net.minecraft.ChatFormatting.LIGHT_PURPLE));
-        }
-        if (critDamage != 0.0) {
-            tooltip.add(net.minecraft.network.chat.Component.translatable(
-                            "tooltip.pathtoimmortals.crit_damage_detail", pct(critDamage))
-                    .withStyle(net.minecraft.ChatFormatting.LIGHT_PURPLE));
+            tooltip.add(Component.translatable(
+                            "tooltip.pathtoimmortals.move_speed_while_held_detail",
+                            fmtSignedPercent(moveSpeedWhileHeld))
+                    .withStyle(ChatFormatting.DARK_AQUA));
         }
 
+        if (currentCritChance != 0.0) {
+            tooltip.add(Component.translatable(
+                            "tooltip.pathtoimmortals.crit_chance_detail",
+                            pct(currentCritChance))
+                    .withStyle(ChatFormatting.LIGHT_PURPLE));
+        }
 
-        // --- Totals (independent of Shift; or show only in detailed view if you prefer) ---
-        var mainhandMods = stack.getAttributeModifiers(net.minecraft.world.entity.EquipmentSlot.MAINHAND);
+        if (currentCritDamage != 0.0) {
+            tooltip.add(Component.translatable(
+                            "tooltip.pathtoimmortals.crit_damage_detail",
+                            pct(currentCritDamage))
+                    .withStyle(ChatFormatting.LIGHT_PURPLE));
+        }
 
-// Player defaults: 1.0 damage, 4.0 attack speed
-        double totalDmg = computeFinalAttr(1.0, mainhandMods, net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE);
-        double totalSpd = computeFinalAttr(4.0, mainhandMods, net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_SPEED);
+        var mainhandMods = stack.getAttributeModifiers(EquipmentSlot.MAINHAND);
 
-// quick DPS estimate (vanilla DPS-ish, not counting crits/effects)
+        double totalDmg = computeFinalAttr(
+                1.0, mainhandMods, Attributes.ATTACK_DAMAGE);
+
+        double totalSpd = computeFinalAttr(
+                4.0, mainhandMods, Attributes.ATTACK_SPEED);
+
         double dps = totalDmg * totalSpd;
 
-        tooltip.add(net.minecraft.network.chat.Component.translatable(
+        tooltip.add(Component.translatable(
                         "tooltip.pathtoimmortals.total_attack_damage", fmt1(totalDmg))
-                .withStyle(net.minecraft.ChatFormatting.YELLOW));
+                .withStyle(ChatFormatting.YELLOW));
 
-        tooltip.add(net.minecraft.network.chat.Component.translatable(
+        tooltip.add(Component.translatable(
                         "tooltip.pathtoimmortals.total_attack_speed", fmt1(totalSpd))
-                .withStyle(net.minecraft.ChatFormatting.YELLOW));
+                .withStyle(ChatFormatting.YELLOW));
 
-        tooltip.add(net.minecraft.network.chat.Component.translatable(
+        tooltip.add(Component.translatable(
                         "tooltip.pathtoimmortals.est_dps", fmt1(dps))
-                .withStyle(net.minecraft.ChatFormatting.GOLD));
+                .withStyle(ChatFormatting.GOLD));
+
+        if (empowerable) {
+            tooltip.add(Component.empty());
+
+            tooltip.add(Component.translatable(
+                            "tooltip.pathtoimmortals.empowerment.bonuses")
+                    .withStyle(ChatFormatting.GREEN));
+
+            if (empowermentStats.damagePercent() != 0.0) {
+                tooltip.add(Component.translatable(
+                                "tooltip.pathtoimmortals.attack_damage_percent_detail",
+                                pct(empowermentStats.damagePercent()))
+                        .withStyle(ChatFormatting.RED));
+            }
+
+            if (empowermentStats.critChance() != 0.0) {
+                tooltip.add(Component.translatable(
+                                "tooltip.pathtoimmortals.crit_chance_detail",
+                                pct(empowermentStats.critChance()))
+                        .withStyle(ChatFormatting.LIGHT_PURPLE));
+            }
+
+            if (empowermentStats.critDamage() != 0.0) {
+                tooltip.add(Component.translatable(
+                                "tooltip.pathtoimmortals.crit_damage_detail",
+                                pct(empowermentStats.critDamage()))
+                        .withStyle(ChatFormatting.LIGHT_PURPLE));
+            }
+
+            tooltip.add(Component.translatable(
+                            "tooltip.pathtoimmortals.empowerment.drain",
+                            String.format(Locale.ROOT, "%.1f%%",
+                                    empowermentStats.drainRate() * 100.0))
+                    .withStyle(ChatFormatting.AQUA));
+        }
     }
 
     private static net.minecraft.network.chat.Component coloredLine(String s, net.minecraft.ChatFormatting color) {

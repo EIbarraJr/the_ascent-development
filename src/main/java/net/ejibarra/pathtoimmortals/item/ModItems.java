@@ -5,6 +5,7 @@ import net.ejibarra.pathtoimmortals.block.ModBlocks;
 import net.ejibarra.pathtoimmortals.entity.ModEntities;
 import net.ejibarra.pathtoimmortals.item.client.*;
 import net.ejibarra.pathtoimmortals.item.custom.*;
+import net.ejibarra.pathtoimmortals.item.empowerment.EmpowermentStats;
 import net.ejibarra.pathtoimmortals.network.packet.AbilityType;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.BlockItem;
@@ -373,6 +374,10 @@ public class ModItems {
     public static final RegistryObject<Item> SQUIRE_BOOTS = ITEMS.register("squire_boots",
             () -> new StatArmorItems(ModArmorMaterials.DIVINE_EARTH_METAL, ArmorItem.Type.BOOTS, new Item.Properties(),
                     6.0, 5.0, 0.11, 2, 0.05, 0.0, 0.0,  0.0, 0.1, SquireArmorRenderer::new));
+    public static final RegistryObject<Item> JADED_SWORD = ITEMS.register("jaded_sword",
+            () -> new StatSwordItems(ModToolTiers.Divine_Earth_Metal, 80, -2.0f,
+                    new Item.Properties(), 5, 0.07, 0.0, 0.00, 0.05, 0.1, 0.5,
+                    new EmpowermentStats(0.025, 0.25, 0.05, 0.15)));
     //KNIGHT UNIT
     public static final RegistryObject<Item> KNIGHT_HELMET = ITEMS.register("knight_soldier_helmet",
             () -> new StatArmorItems(ModArmorMaterials.DIVINE_EARTH_METAL, ArmorItem.Type.HELMET, new Item.Properties(),

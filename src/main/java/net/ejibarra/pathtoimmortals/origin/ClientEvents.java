@@ -5,6 +5,7 @@ import net.ejibarra.pathtoimmortals.client.ModKeyBindings;
 import net.ejibarra.pathtoimmortals.network.ModMessages;
 import net.ejibarra.pathtoimmortals.network.packet.AbilityType;
 import net.ejibarra.pathtoimmortals.network.packet.C2S_ConvertInfusedPacket;
+import net.ejibarra.pathtoimmortals.network.packet.ToggleWeaponEmpowermentPacket;
 import net.ejibarra.pathtoimmortals.network.packet.UseAbilityPacket;
 import net.ejibarra.pathtoimmortals.screen.AbilityWheelScreen;
 import net.minecraft.client.Minecraft;
@@ -25,6 +26,9 @@ public class ClientEvents {
         Minecraft mc = Minecraft.getInstance();
         if (mc == null || mc.player == null) return;
         if (ModKeyBindings.CONSUME_INFUSED_KEY == null) return;
+        while (ModKeyBindings.WEAPON_EMPOWERMENT != null && ModKeyBindings.WEAPON_EMPOWERMENT.consumeClick()) {
+            if (mc.screen == null) ModMessages.sendToServer(new ToggleWeaponEmpowermentPacket());
+        }
         if (ModKeyBindings.ORIGIN_SWORD_ABILITY.consumeClick()) {
             ModMessages.sendToServer(new UseAbilityPacket(AbilityType.ORIGIN_SWORD));
         }

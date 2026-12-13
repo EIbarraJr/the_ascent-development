@@ -1,10 +1,7 @@
 package net.ejibarra.pathtoimmortals.network;
 
 import net.ejibarra.pathtoimmortals.PathToImmortals;
-import net.ejibarra.pathtoimmortals.network.packet.C2S_ConvertInfusedPacket;
-import net.ejibarra.pathtoimmortals.network.packet.S2C_OverchargedBurstPacket;
-import net.ejibarra.pathtoimmortals.network.packet.S2C_SyncOriginEssencePacket;
-import net.ejibarra.pathtoimmortals.network.packet.UseAbilityPacket;
+import net.ejibarra.pathtoimmortals.network.packet.*;
 import net.ejibarra.pathtoimmortals.origin.OriginEssence;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
@@ -47,6 +44,11 @@ public class ModMessages {
                 S2C_OverchargedBurstPacket::toBytes,
                 S2C_OverchargedBurstPacket::new,
                 S2C_OverchargedBurstPacket::handle);
+        CHANNEL.registerMessage(id(), ToggleWeaponEmpowermentPacket.class,
+                ToggleWeaponEmpowermentPacket::toBytes,
+                ToggleWeaponEmpowermentPacket::new,
+                ToggleWeaponEmpowermentPacket::handle,
+                Optional.of(NetworkDirection.PLAY_TO_SERVER));
     }
 
     public static <MSG> void sendToServer(MSG message) {

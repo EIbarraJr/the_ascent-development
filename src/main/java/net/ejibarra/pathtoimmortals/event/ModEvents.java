@@ -75,4 +75,5 @@ public class ModEvents {
         persistedData.putBoolean(RECEIVED_STARTER_ITEM, true);
         playerData.put(Player.PERSISTED_NBT_TAG, persistedData);
     }
+
 }

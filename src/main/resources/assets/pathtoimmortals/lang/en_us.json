@@ -122,6 +122,7 @@
   "item.pathtoimmortals.squire_chestplate": "Squire Chestplate",
   "item.pathtoimmortals.squire_leggings": "Squire Leggings",
   "item.pathtoimmortals.squire_boots": "Squire Boots",
+  "item.pathtoimmortals.jaded_sword": "Jaded Sword",
   //KNIGHT UNIT
   "item.pathtoimmortals.knight_soldier_helmet": "Knight Helmet",
   "item.pathtoimmortals.knight_soldier_chestplate": "Knight Chestplate",
@@ -338,5 +339,12 @@
 
   "tooltip.pathtoimmortals.total_attack_damage": "Total Attack Damage: %s",
   "tooltip.pathtoimmortals.total_attack_speed": "Total Attack Speed: %s",
-  "tooltip.pathtoimmortals.est_dps": "Estimated DPS: %s"
+  "tooltip.pathtoimmortals.est_dps": "Estimated DPS: %s",
+
+  "tooltip.pathtoimmortals.empowerment.idle": "Empowerment: Idle",
+  "tooltip.pathtoimmortals.empowerment.active": "Empowerment: Active",
+  "tooltip.pathtoimmortals.empowerment.activate": "Press %s to empower",
+  "tooltip.pathtoimmortals.empowerment.deactivate": "Press %s to deactivate",
+  "tooltip.pathtoimmortals.empowerment.bonuses": "Empowerment Bonuses",
+  "tooltip.pathtoimmortals.empowerment.drain": "Drain: %s Max Essence/s"
 }

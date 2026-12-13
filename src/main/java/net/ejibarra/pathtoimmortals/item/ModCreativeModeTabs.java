@@ -133,6 +133,7 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.SQUIRE_CHESTPLATE.get());
                         output.accept(ModItems.SQUIRE_LEGGINGS.get());
                         output.accept(ModItems.SQUIRE_BOOTS.get());
+                        output.accept(ModItems.JADED_SWORD.get());
                         //Knight Unit
                         output.accept(ModItems.KNIGHT_HELMET.get());
                         output.accept(ModItems.KNIGHT_CHESTPLATE.get());

@@ -31,14 +31,19 @@ public class OriginEssenceHUD {
     @SubscribeEvent
     public static void onRenderHUD(RenderGuiEvent.Post event) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null || mc.options.hideGui) return;
+        if (mc.player == null || mc.level == null || !mc.player.isAlive()) {
+            displayedCurrent = -1f;
+            return;
+        }
+
+        if (mc.options.hideGui) return;
 
         GuiGraphics gui = event.getGuiGraphics();
         PoseStack pose = gui.pose();
 
         // 🔹 Grab capability
-        OriginEssence essence = OriginEssenceCapability.OriginEssenceHelper.get(mc.player);
-        if (essence == null) return;
+        OriginEssence essence = mc.player.getCapability(OriginEssenceCapability.ORIGIN_ESSENCE) .orElse(null);
+        if (essence == null) {displayedCurrent = -1f; return;}
 
         float trueCurrent = essence.getCurrent();
         float max         = Math.max(1, essence.getMax()); // avoid /0

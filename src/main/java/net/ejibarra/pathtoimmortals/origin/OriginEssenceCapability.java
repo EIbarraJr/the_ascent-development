@@ -73,11 +73,14 @@ public class OriginEssenceCapability {
 
         Player player = event.player;
         if (player.level().isClientSide) return;
+        if (!player.isAlive() || player.isRemoved()) return;
 
         // Once per second
         if (player.tickCount % 20 != 0) return;
 
-        OriginEssence essence = OriginEssenceHelper.get(player);
+        OriginEssence essence = player.getCapability(ORIGIN_ESSENCE).orElse(null);
+
+        if (essence == null) return;
 
         int current = essence.getCurrent();
         int max = essence.getMax();

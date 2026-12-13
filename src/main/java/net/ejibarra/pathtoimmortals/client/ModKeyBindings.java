@@ -19,6 +19,7 @@ public class ModKeyBindings {
     public static KeyMapping LEVITATION_ABILITY;
     public static KeyMapping CLOUD_STEP_ABILITY;
     public static KeyMapping ABILITY_WHEEL;
+    public static KeyMapping WEAPON_EMPOWERMENT;
 
     @SubscribeEvent
     public static void register(RegisterKeyMappingsEvent event) {
@@ -69,7 +70,11 @@ public class ModKeyBindings {
                 GLFW.GLFW_KEY_LEFT_ALT,
                 CATEGORY
         );
+        WEAPON_EMPOWERMENT = new KeyMapping(
+                "key." + PathToImmortals.MOD_ID + ".weapon_empowerment",
+                GLFW.GLFW_KEY_G, CATEGORY);
 
+        event.register(WEAPON_EMPOWERMENT);
         event.register(CONSUME_INFUSED_KEY);
         event.register(ORIGIN_SWORD_ABILITY);
         event.register(PRESSURE_WAVE_ABILITY);

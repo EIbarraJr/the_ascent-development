@@ -1,4 +1,4 @@
-// 1.20.1	2026-12-03T23:54:16.0233676	Item Models: pathtoimmortals
+// 1.20.1	2026-12-13T13:25:50.5380175	Item Models: pathtoimmortals
 9480f18509f80178b48b7fb86735552d1b7be92a assets/pathtoimmortals/models/item/basic_boots.json
 30e5af0fa70b0dccf24c77685025d6fcc3c04603 assets/pathtoimmortals/models/item/basic_chestplate.json
 cdf5cb69ec10de02d65e95bf04d2ccc7011696b5 assets/pathtoimmortals/models/item/basic_helmet.json
@@ -61,6 +61,8 @@ c5fe52cc56486ecea8bcf81f0e933e704349f1ce assets/pathtoimmortals/models/item/huma
 f7e29f8c7b0ea3b089d9cf7e3f8218e57d10f13e assets/pathtoimmortals/models/item/infused_jade.json
 df9df104197a4f1c3d5ab52e46a31b4db2aa003b assets/pathtoimmortals/models/item/jade.json
 1ca7dd092727a9667c5cb1ef4f9a2d50dc70608b assets/pathtoimmortals/models/item/jaded_sapling.json
+ea03c0f4424da8451d4e9705f517c54ef30758ba assets/pathtoimmortals/models/item/jaded_sword.json
+2b868148da5c4591fa49016d8ebd757e7fabb40d assets/pathtoimmortals/models/item/jaded_sword_active.json
 af44649c0de102d34804908f8f1a14731059e214 assets/pathtoimmortals/models/item/jade_coin.json
 def9ba0a98ef3661615a158fa2cdbf8b28db432e assets/pathtoimmortals/models/item/jasmine_sapling.json
 bfed1c501c883cd79a2a3d7e3fe0c6820c7c1b49 assets/pathtoimmortals/models/item/kinder_sapling.json
