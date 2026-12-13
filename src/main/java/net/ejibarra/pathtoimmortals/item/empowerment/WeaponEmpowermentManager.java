@@ -83,7 +83,7 @@ public final class WeaponEmpowermentManager {
             SESSIONS.remove(player.getUUID());
             player.getPersistentData().remove(NEXT_DRAIN_TAG);
             changed = true;
-        } else if (!active.isEmpty()) {
+        } else if (!active.isEmpty() && active != session.stack()) {
             SESSIONS.put(player.getUUID(), new Session(active, session.token()));
         }
         if (changed) syncInventory(player);
@@ -116,7 +116,7 @@ public final class WeaponEmpowermentManager {
     }
 
     public static void toggle(ServerPlayer player) {
-        if (!player.isAlive() || player.isSpectator()) return;
+        if (!player.isAlive() || player.isRemoved() || player.isSpectator()) return;
         ItemStack active = findEmpoweredWeapon(player);
         if (!active.isEmpty()) {
             deactivate(player, active, "Weapon empowerment: OFF");
@@ -134,7 +134,6 @@ public final class WeaponEmpowermentManager {
             held.getOrCreateTag().putBoolean(ACTIVE_TAG, true);
             held.getOrCreateTag().putUUID(OWNER_TAG, player.getUUID());
             held.getOrCreateTag().putUUID(SESSION_TAG, token);
-            held.getOrCreateTag().putLong(EXPIRES_TAG, player.server.overworld().getGameTime() + 20);
             SESSIONS.put(player.getUUID(), new Session(held, token));
             player.getPersistentData().putLong(NEXT_DRAIN_TAG, player.server.overworld().getGameTime() + 20);
             ModMessages.syncOriginEssence(player, essence);
@@ -144,24 +143,27 @@ public final class WeaponEmpowermentManager {
     }
 
     public static void serverTick(ServerPlayer player) {
-        if (!player.isAlive() || player.isSpectator()) {
-            endSession(player);
+        if (!player.isAlive() || player.isRemoved() || player.isSpectator()) {
+            if (SESSIONS.containsKey(player.getUUID())) endSession(player);
+            else if (player.isAlive() && !player.isRemoved()) findEmpoweredWeapon(player);
             return;
         }
         ItemStack active = findEmpoweredWeapon(player);
         if (active.isEmpty()) return;
         long now = player.server.overworld().getGameTime();
         if (now < player.getPersistentData().getLong(NEXT_DRAIN_TAG)) return;
-        player.getCapability(OriginEssenceCapability.ORIGIN_ESSENCE).ifPresent(essence -> {
-            int cost = getEssenceCost(active, essence.getMax());
-            if (!essence.consumeEssence(cost)) {
-                deactivate(player, active, "Weapon empowerment ended: insufficient essence");
-                return;
-            }
-            ModMessages.syncOriginEssence(player, essence);
-            player.getPersistentData().putLong(NEXT_DRAIN_TAG, now + 20);
-            active.getOrCreateTag().putLong(EXPIRES_TAG, now + 20);
-        });
+        var essence = player.getCapability(OriginEssenceCapability.ORIGIN_ESSENCE).orElse(null);
+        if (essence == null) {
+            deactivate(player, active, "Weapon empowerment ended: essence unavailable");
+            return;
+        }
+        int cost = getEssenceCost(active, essence.getMax());
+        if (!essence.consumeEssence(cost)) {
+            deactivate(player, active, "Weapon empowerment ended: insufficient essence");
+            return;
+        }
+        ModMessages.syncOriginEssence(player, essence);
+        player.getPersistentData().putLong(NEXT_DRAIN_TAG, now + 20);
     }
 
     public static void deactivate(ServerPlayer player, ItemStack stack, String message) {
