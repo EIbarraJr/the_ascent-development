@@ -202,7 +202,7 @@ public class StatArmorItems extends ArmorItem implements GeoItem {
         var itemId = ForgeRegistries.ITEMS.getKey(this);
 
         if (itemId != null &&
-                itemId.getPath().equals("elite_knight_chestplate")) {
+                itemId.getPath().equals("elite_knight_chestplate") || itemId.getPath().equals("commander_knight_chestplate")) {
             animationState.getController().setAnimation(SWAY);
         } else {
             animationState.getController().setAnimation(IDLE);

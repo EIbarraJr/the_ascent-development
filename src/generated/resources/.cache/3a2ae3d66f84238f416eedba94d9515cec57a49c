@@ -1,4 +1,4 @@
-// 1.20.1	2026-12-03T22:21:14.2117528	Item Models: pathtoimmortals
+// 1.20.1	2026-12-03T23:54:16.0233676	Item Models: pathtoimmortals
 9480f18509f80178b48b7fb86735552d1b7be92a assets/pathtoimmortals/models/item/basic_boots.json
 30e5af0fa70b0dccf24c77685025d6fcc3c04603 assets/pathtoimmortals/models/item/basic_chestplate.json
 cdf5cb69ec10de02d65e95bf04d2ccc7011696b5 assets/pathtoimmortals/models/item/basic_helmet.json
@@ -13,6 +13,10 @@ cccb95649b54e9e4a5b6be163f91d1ba413b3045 assets/pathtoimmortals/models/item/clou
 9127ac3d34536f3dd8226edbf5271b1ef0521162 assets/pathtoimmortals/models/item/cloud_step_scroll_t2.json
 18c7134b387dc5fa7b951e80e42748bfc6b86647 assets/pathtoimmortals/models/item/cloud_step_scroll_t3.json
 d93713b054fbed224dd1d13bf67f9c756fdd8d9d assets/pathtoimmortals/models/item/cloud_step_scroll_t4.json
+0ff4102315b9e6ffc923d9aed642ef80b302832b assets/pathtoimmortals/models/item/commander_knight_boots.json
+2c5552ecc6a19c6c10c298edf466704b99a6d324 assets/pathtoimmortals/models/item/commander_knight_chestplate.json
+a5388ce061f9e4b3418e2a6c17ee8f2a9217e345 assets/pathtoimmortals/models/item/commander_knight_helmet.json
+603c9b87ffb04bef570ec86cc5587515f5b293bc assets/pathtoimmortals/models/item/commander_knight_leggings.json
 da90d5dfdddcf8faaeb35cde019d0c032856cf5a assets/pathtoimmortals/models/item/cottons_rose_bush.json
 d4caa94160693956bb18e046822b3d8c3b50a967 assets/pathtoimmortals/models/item/crude_jaded_iron.json
 d8c3cb6696b12880ef1e1e1ae58838746affd7d2 assets/pathtoimmortals/models/item/dark_divine_brick_runic_wall.json

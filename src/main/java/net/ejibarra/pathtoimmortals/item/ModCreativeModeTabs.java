@@ -143,6 +143,11 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.ELITE_KNIGHT_CHESTPLATE.get());
                         output.accept(ModItems.ELITE_KNIGHT_LEGGINGS.get());
                         output.accept(ModItems.ELITE_KNIGHT_BOOTS.get());
+                        //Knight Commander
+                        output.accept(ModItems.COMMANDER_KNIGHT_HELMET.get());
+                        output.accept(ModItems.COMMANDER_KNIGHT_CHESTPLATE.get());
+                        output.accept(ModItems.COMMANDER_KNIGHT_LEGGINGS.get());
+                        output.accept(ModItems.COMMANDER_KNIGHT_BOOTS.get());
 
                         //ORES
                         output.accept(ModBlocks.JADE_ORE.get());
