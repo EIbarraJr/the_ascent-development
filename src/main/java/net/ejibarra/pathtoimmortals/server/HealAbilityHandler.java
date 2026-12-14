@@ -26,7 +26,7 @@ public class HealAbilityHandler {
     /** Call this on the SERVER when the keybind/ability packet arrives. */
     public static void tryActivate(ServerPlayer player) {
         if (player == null || player.level() == null) return;
-        if (player.isSpectator() || !player.isAlive()) return;
+        if (player.isSpectator() || !player.isAlive() || player.isRemoved()) return;
 
         long now = player.level().getGameTime();
 

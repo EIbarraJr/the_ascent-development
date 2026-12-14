@@ -33,7 +33,8 @@ public class ModMessages {
         CHANNEL.registerMessage(id(), S2C_SyncOriginEssencePacket.class,
                 S2C_SyncOriginEssencePacket::toBytes,
                 S2C_SyncOriginEssencePacket::new,
-                S2C_SyncOriginEssencePacket::handle);
+                S2C_SyncOriginEssencePacket::handle,
+                Optional.of(NetworkDirection.PLAY_TO_CLIENT));
 
         CHANNEL.registerMessage(id(), UseAbilityPacket.class,
                 UseAbilityPacket::toBytes,
@@ -43,7 +44,8 @@ public class ModMessages {
         CHANNEL.registerMessage(id(), S2C_OverchargedBurstPacket.class,
                 S2C_OverchargedBurstPacket::toBytes,
                 S2C_OverchargedBurstPacket::new,
-                S2C_OverchargedBurstPacket::handle);
+                S2C_OverchargedBurstPacket::handle,
+                Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(id(), ToggleWeaponEmpowermentPacket.class,
                 ToggleWeaponEmpowermentPacket::toBytes,
                 ToggleWeaponEmpowermentPacket::new,

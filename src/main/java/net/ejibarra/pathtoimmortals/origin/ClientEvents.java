@@ -24,7 +24,11 @@ public class ClientEvents {
         }
 
         Minecraft mc = Minecraft.getInstance();
-        if (mc == null || mc.player == null) return;
+        if (mc == null || mc.player == null || mc.level == null
+                || !mc.player.isAlive() || mc.player.isRemoved() || mc.player.isSpectator()) {
+            discardClicks();
+            return;
+        }
         if (ModKeyBindings.CONSUME_INFUSED_KEY == null) return;
         while (ModKeyBindings.WEAPON_EMPOWERMENT != null && ModKeyBindings.WEAPON_EMPOWERMENT.consumeClick()) {
             if (mc.screen == null) ModMessages.sendToServer(new ToggleWeaponEmpowermentPacket());
@@ -58,5 +62,18 @@ public class ClientEvents {
             boolean wholeStack = mc.player.isShiftKeyDown();  // <-- detect Shift
             ModMessages.sendToServer(new C2S_ConvertInfusedPacket(wholeStack));
         }
+    }
+
+    private static void discardClicks() {
+        if (ModKeyBindings.WEAPON_EMPOWERMENT != null) while (ModKeyBindings.WEAPON_EMPOWERMENT.consumeClick()) {}
+        if (ModKeyBindings.ORIGIN_SWORD_ABILITY != null) while (ModKeyBindings.ORIGIN_SWORD_ABILITY.consumeClick()) {}
+        if (ModKeyBindings.PRESSURE_WAVE_ABILITY != null) while (ModKeyBindings.PRESSURE_WAVE_ABILITY.consumeClick()) {}
+        if (ModKeyBindings.OVERCHARGED_ABILITY != null) while (ModKeyBindings.OVERCHARGED_ABILITY.consumeClick()) {}
+        if (ModKeyBindings.HEAL_ABILITY != null) while (ModKeyBindings.HEAL_ABILITY.consumeClick()) {}
+        if (ModKeyBindings.REINFORCED_ABILITY != null) while (ModKeyBindings.REINFORCED_ABILITY.consumeClick()) {}
+        if (ModKeyBindings.LEVITATION_ABILITY != null) while (ModKeyBindings.LEVITATION_ABILITY.consumeClick()) {}
+        if (ModKeyBindings.CLOUD_STEP_ABILITY != null) while (ModKeyBindings.CLOUD_STEP_ABILITY.consumeClick()) {}
+        if (ModKeyBindings.ABILITY_WHEEL != null) while (ModKeyBindings.ABILITY_WHEEL.consumeClick()) {}
+        if (ModKeyBindings.CONSUME_INFUSED_KEY != null) while (ModKeyBindings.CONSUME_INFUSED_KEY.consumeClick()) {}
     }
 }

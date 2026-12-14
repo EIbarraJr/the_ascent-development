@@ -82,9 +82,10 @@ public class OriginSwordProjectileEntity extends ThrowableItemProjectile {
             src = this.damageSources().indirectMagic(this, livingOwner);
 
             // === 1. Get total attack damage attribute (base + modifiers) ===
-            double rawAttackDamage = livingOwner.getAttributeValue(Attributes.ATTACK_DAMAGE);
+            var attack = livingOwner.getAttribute(Attributes.ATTACK_DAMAGE);
+            double rawAttackDamage = attack == null ? 1.0D : attack.getValue();
 
-            if (rawAttackDamage <= 0) {
+            if (!Double.isFinite(rawAttackDamage) || rawAttackDamage <= 0) {
                 rawAttackDamage = 1.0D; // safety fallback
             }
 
@@ -100,6 +101,7 @@ public class OriginSwordProjectileEntity extends ThrowableItemProjectile {
             damage = (float) abilityDamage;
             // apply tier scaling
             damage *= this.damageMultiplier;
+            if (!Float.isFinite(damage)) damage = 1.0F;
         } else {
             // No living owner? use a default so it still does something.
             src = this.damageSources().magic();

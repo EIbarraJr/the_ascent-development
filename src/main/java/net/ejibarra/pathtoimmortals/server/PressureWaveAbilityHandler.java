@@ -18,6 +18,7 @@ public class PressureWaveAbilityHandler {
     /** Call this on the SERVER when the keybind/ability packet arrives. */
     public static void tryCast(ServerPlayer player) {
         if (player == null || player.level() == null) return;
+        if (!player.isAlive() || player.isSpectator() || player.isRemoved()) return;
 
         long now = player.level().getGameTime();
 

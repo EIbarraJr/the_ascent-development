@@ -1,11 +1,13 @@
 package net.ejibarra.pathtoimmortals.origin;
 
 import net.ejibarra.pathtoimmortals.network.packet.AbilityType;
+import net.ejibarra.pathtoimmortals.server.AbilityScaling;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
 import net.minecraft.nbt.Tag;
 
+import java.util.Arrays;
 import java.util.EnumSet;
 
 public class OriginEssence implements IOriginEssence {
@@ -16,7 +18,7 @@ public class OriginEssence implements IOriginEssence {
     // buffer for fractional regen
     private float regenBuffer = 0f;
 
-    private static final int ABILITY_COUNT = 7; // ids 0..6
+    public static final int ABILITY_COUNT = AbilityType.values().length; // ids 0..6
     private final int[] abilityTiers = new int[ABILITY_COUNT]; // default 0s
 
     @Override
@@ -47,7 +49,7 @@ public class OriginEssence implements IOriginEssence {
         // 🔹 if we're gaining essence, add that gain to totalEarned
         if (clamped > this.current) {
             int gain = clamped - this.current;
-            this.totalEarned += gain;
+            this.totalEarned = (int) Math.min(Integer.MAX_VALUE, (long) this.totalEarned + gain);
         }
 
         //this.current = clamped;
@@ -75,7 +77,7 @@ public class OriginEssence implements IOriginEssence {
 
         int beforeMax = this.max;
 
-        int newMax = Math.min(this.max + addAmount, ceiling);
+        int newMax = (int) Math.min((long) this.max + addAmount, ceiling);
         this.max = Math.max(0, newMax);
 
         int added = this.max - beforeMax;
@@ -84,11 +86,11 @@ public class OriginEssence implements IOriginEssence {
         // If you want using infused items to also "fill" essence, keep this:
         // Increase current by the same amount, clamped to new max.
         int beforeCurrent = this.current;
-        this.current = Math.min(this.current + added, this.max);
+        this.current = (int) Math.min((long) this.current + added, this.max);
 
         // Track lifetime earned based on current gain:
         int gained = this.current - beforeCurrent;
-        if (gained > 0) this.totalEarned += gained;
+        if (gained > 0) this.totalEarned = (int) Math.min(Integer.MAX_VALUE, (long) this.totalEarned + gained);
 
         return added;
     }
@@ -133,17 +135,18 @@ public class OriginEssence implements IOriginEssence {
         int id = ability.getId();
         if (id < 0 || id >= ABILITY_COUNT) return false;
 
-        newTier = Math.max(0, newTier);
+        newTier = AbilityScaling.clampTier(newTier);
         int before = abilityTiers[id];
         abilityTiers[id] = newTier;
         return before != newTier;
     }
 
     public void setAbilityTiers(int[] tiers) {
+        Arrays.fill(abilityTiers, 0);
         if (tiers == null) return;
         int len = Math.min(tiers.length, ABILITY_COUNT);
         for (int i = 0; i < len; i++) {
-            abilityTiers[i] = Math.max(0, tiers[i]);
+            abilityTiers[i] = AbilityScaling.clampTier(tiers[i]);
         }
     }
     public int[] getAbilityTiersCopy() {
@@ -158,7 +161,7 @@ public class OriginEssence implements IOriginEssence {
         if (id < 0 || id >= ABILITY_COUNT) return false;
 
         int before = abilityTiers[id];
-        if (before >= maxTier) return false;
+        if (before >= AbilityScaling.clampTier(maxTier)) return false;
 
         abilityTiers[id] = before + 1;
         return true;
@@ -191,7 +194,7 @@ public class OriginEssence implements IOriginEssence {
     public void loadNBT(CompoundTag tag) {
         this.current = tag.getInt("Current");
         this.max = tag.getInt("Max");
-        this.totalEarned = tag.getInt("TotalEarned");
+        this.totalEarned = Math.max(0, tag.getInt("TotalEarned"));
 
         if (current > max) current = max;
         if (current < 0) current = 0;
@@ -199,13 +202,6 @@ public class OriginEssence implements IOriginEssence {
 
         this.unlockedMask = tag.getInt("UnlockedMask");
 
-        int[] arr = tag.getIntArray("AbilityTiers");
-        if (arr.length == ABILITY_COUNT) {
-            System.arraycopy(arr, 0, abilityTiers, 0, ABILITY_COUNT);
-        } else if (arr.length > 0) {
-            // handle older worlds or mismatched lengths gracefully
-            int len = Math.min(arr.length, ABILITY_COUNT);
-            System.arraycopy(arr, 0, abilityTiers, 0, len);
-        }
+        setAbilityTiers(tag.getIntArray("AbilityTiers"));
     }
 }

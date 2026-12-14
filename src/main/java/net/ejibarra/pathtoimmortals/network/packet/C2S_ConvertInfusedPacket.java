@@ -33,7 +33,7 @@ public class C2S_ConvertInfusedPacket {
         NetworkEvent.Context context = ctx.get();
         context.enqueueWork(() -> {
             ServerPlayer player = context.getSender();
-            if (player == null) return;
+            if (player == null || !player.isAlive() || player.isRemoved() || player.isSpectator()) return;
 
             ItemStack stack = player.getMainHandItem();
             if (stack.isEmpty()) return;
@@ -86,6 +86,7 @@ public class C2S_ConvertInfusedPacket {
                 ModMessages.syncOriginEssence(player, cap);
             });
         });
+        context.setPacketHandled(true);
         return true;
     }
 }

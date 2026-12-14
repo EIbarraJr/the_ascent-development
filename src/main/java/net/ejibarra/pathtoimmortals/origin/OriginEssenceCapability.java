@@ -52,14 +52,6 @@ public class OriginEssenceCapability {
         }
     }
 
-    public static class OriginEssenceHelper {
-
-        public static OriginEssence get(Player player) {
-            return player.getCapability(OriginEssenceCapability.ORIGIN_ESSENCE)
-                    .orElseThrow(() -> new IllegalStateException("Origin Essence capability missing on player!"));
-        }
-    }
-
     @SubscribeEvent
     public static void onAttachCapabilities(AttachCapabilitiesEvent<Entity> event) {
         if (event.getObject() instanceof Player) {
@@ -96,7 +88,7 @@ public class OriginEssenceCapability {
         if (luck != null) {
             int amplifier = luck.getAmplifier(); // 0,1,2,...
 
-            // 5% per level: 0 -> 5%, 1 -> 10%, 2 -> 15%, ...
+            // 10% per level: 0 -> 10%, 1 -> 20%, 2 -> 30%, ...
             float percentPerLevel = 0.10f;
             float bonusPercent = percentPerLevel * (amplifier + 1);
 
@@ -104,10 +96,10 @@ public class OriginEssenceCapability {
             bonusRegen = (int) (max * bonusPercent);
         }
 
-        int totalRegen = baseRegen + bonusRegen;
+        long totalRegen = (long) baseRegen + bonusRegen;
 
         if (current < max && totalRegen > 0) {
-            essence.setCurrent(current + totalRegen);
+            essence.setCurrent((int) Math.min(max, (long) current + totalRegen));
             // your setCurrent already clamps and updates totalEarned, etc.
             if (player instanceof ServerPlayer sp) {
                 System.out.println("[OriginEssence] " + sp.getName().getString()

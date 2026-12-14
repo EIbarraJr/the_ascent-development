@@ -32,13 +32,15 @@ public class UseAbilityPacket {
         NetworkEvent.Context context = ctx.get();
         context.enqueueWork(() -> {
             ServerPlayer player = context.getSender();
-            if (player == null) return;
+            if (player == null || !player.isAlive() || player.isRemoved() || player.isSpectator()) return;
 
-            AbilityType type = AbilityType.fromId(abilityId);
+            AbilityType type = AbilityType.fromIdOrNull(abilityId);
+            if (type == null) return;
 
             // 🔒 ability lock gate goes here (next section)
 
-            OriginEssence cap = OriginEssenceCapability.OriginEssenceHelper.get(player);
+            OriginEssence cap = player.getCapability(OriginEssenceCapability.ORIGIN_ESSENCE).orElse(null);
+            if (cap == null) return;
 
             int tier = cap.getAbilityTier(type);
 

@@ -14,6 +14,8 @@ public class OriginSwordAbilityHandler {
     public static final String NBT_COOLDOWN = "origin_sword_cooldown";
 
     public static void tryUseAbility(ServerPlayer player) {
+        if (player == null || player.level() == null) return;
+        if (!player.isAlive() || player.isSpectator() || player.isRemoved()) return;
         CompoundTag tag = player.getPersistentData();
 
         // === 1. Check cooldown ===
@@ -28,7 +30,8 @@ public class OriginSwordAbilityHandler {
         }
 
         // === 2. Access your capability ===
-        OriginEssence cap = OriginEssenceCapability.OriginEssenceHelper.get(player);
+        OriginEssence cap = player.getCapability(OriginEssenceCapability.ORIGIN_ESSENCE).orElse(null);
+        if (cap == null) return;
         int tier = AbilityScaling.clampTier(cap.getAbilityTier(AbilityType.ORIGIN_SWORD));
         if (tier < 1) return;
 
@@ -37,37 +40,37 @@ public class OriginSwordAbilityHandler {
 
         int current = cap.getCurrent();
 
-            // --- 2a. Check cost ---
-            if (current < cost) {
-                player.displayClientMessage(
-                        Component.literal("§cNot enough Origin Essence! Requires " + cost + "."),
-                        true
-                );
-                return;
-            }
-
-            // --- 2b. Spend essence ---
-            cap.setCurrent(current - cost); // or ess.add(-ESSENCE_COST);
-
-            // 🔥 This is critical for HUD updating:
-            ModMessages.syncOriginEssence(player, cap);
-
-            // --- 3. Spawn projectile ---
-            if (player.level() instanceof ServerLevel serverLevel) {
-                float dmgMult = AbilityScaling.originSwordDamageMult(tier);
-
-                OriginSwordProjectileEntity.shootFromPlayer(serverLevel, player, dmgMult);
-                // Later, if you want tier projectile count:
-                // int count = AbilityScaling.originSwordProjectileCount(tier);
-                // loop spawn
-            }
-
-            // --- 4. Apply cooldown (on player NBT, not the capability) ---
-            tag.putInt(NBT_COOLDOWN, cooldownTicks);
-
+        // --- 2a. Check cost ---
+        if (current < cost) {
             player.displayClientMessage(
-                    Component.literal("§dOrigin Sword Ability Activated!"),
+                    Component.literal("§cNot enough Origin Essence! Requires " + cost + "."),
                     true
             );
+            return;
+        }
+
+        // --- 2b. Spend essence ---
+        cap.setCurrent(current - cost); // or ess.add(-ESSENCE_COST);
+
+        // 🔥 This is critical for HUD updating:
+        ModMessages.syncOriginEssence(player, cap);
+
+        // --- 3. Spawn projectile ---
+        if (player.level() instanceof ServerLevel serverLevel) {
+            float dmgMult = AbilityScaling.originSwordDamageMult(tier);
+
+            OriginSwordProjectileEntity.shootFromPlayer(serverLevel, player, dmgMult);
+            // Later, if you want tier projectile count:
+            // int count = AbilityScaling.originSwordProjectileCount(tier);
+            // loop spawn
+        }
+
+        // --- 4. Apply cooldown (on player NBT, not the capability) ---
+        tag.putInt(NBT_COOLDOWN, cooldownTicks);
+
+        player.displayClientMessage(
+                Component.literal("§dOrigin Sword Ability Activated!"),
+                true
+        );
     }
 }

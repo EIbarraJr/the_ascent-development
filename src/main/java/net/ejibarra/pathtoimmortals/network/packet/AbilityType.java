@@ -23,6 +23,13 @@ public enum AbilityType {
         return 1 << this.id;
     }
 
+    public static AbilityType fromIdOrNull(int id) {
+        for (AbilityType type : values()) {
+            if (type.id == id) return type;
+        }
+        return null;
+    }
+
     public static AbilityType fromId(int id) {
         for (AbilityType type : values()) {
             if (type.id == id) return type;

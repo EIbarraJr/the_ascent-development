@@ -16,7 +16,7 @@ public class ToggleWeaponEmpowermentPacket {
         NetworkEvent.Context context = ctx.get();
         context.enqueueWork(() -> {
             ServerPlayer player = context.getSender();
-            if (player == null || !player.isAlive() || player.isSpectator()) return;
+            if (player == null || !player.isAlive() || player.isRemoved() || player.isSpectator()) return;
             WeaponEmpowermentManager.toggle(player);
         });
         context.setPacketHandled(true);

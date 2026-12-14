@@ -1,6 +1,7 @@
 package net.ejibarra.pathtoimmortals.network.packet;
 
 import net.ejibarra.pathtoimmortals.client.ClientEssenceHudState;
+import net.ejibarra.pathtoimmortals.origin.OriginEssence;
 import net.ejibarra.pathtoimmortals.origin.OriginEssenceCapability;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.FriendlyByteBuf;
@@ -26,7 +27,7 @@ public class S2C_SyncOriginEssencePacket {
         this.current = buf.readInt();
         this.max = buf.readInt();
         this.unlockedMask = buf.readInt();
-        this.abilityTiers = buf.readVarIntArray();
+        this.abilityTiers = buf.readVarIntArray(OriginEssence.ABILITY_COUNT);
     }
 
     public void toBytes(FriendlyByteBuf buf) {
@@ -40,7 +41,7 @@ public class S2C_SyncOriginEssencePacket {
         NetworkEvent.Context context = ctx.get();
         context.enqueueWork(() -> {
             Player player = Minecraft.getInstance().player;
-            if (player == null) return;
+            if (player == null || player.isRemoved() || Minecraft.getInstance().level == null) return;
 
             player.getCapability(OriginEssenceCapability.ORIGIN_ESSENCE).ifPresent(cap -> {
                 cap.setMax(max);
@@ -48,7 +49,7 @@ public class S2C_SyncOriginEssencePacket {
                 cap.setUnlockedMask(unlockedMask);
                 cap.setAbilityTiers(abilityTiers);
 
-                ClientEssenceHudState.onEssenceUpdate(current, max);
+                ClientEssenceHudState.onEssenceUpdate(cap.getCurrent(), cap.getMax());
             });
         });
         context.setPacketHandled(true);

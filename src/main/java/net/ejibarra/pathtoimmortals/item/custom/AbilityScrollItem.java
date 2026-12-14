@@ -47,7 +47,8 @@ public class AbilityScrollItem extends Item {
             return InteractionResultHolder.pass(stack);
         }
 
-        OriginEssence cap = OriginEssenceCapability.OriginEssenceHelper.get(sp);
+        OriginEssence cap = sp.getCapability(OriginEssenceCapability.ORIGIN_ESSENCE).orElse(null);
+        if (cap == null) return InteractionResultHolder.fail(stack);
         int currentTier = cap.getAbilityTier(ability);
 
         // Already at or above this tier

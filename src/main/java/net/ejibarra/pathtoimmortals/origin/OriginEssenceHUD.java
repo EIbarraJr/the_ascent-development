@@ -31,7 +31,7 @@ public class OriginEssenceHUD {
     @SubscribeEvent
     public static void onRenderHUD(RenderGuiEvent.Post event) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null || mc.level == null || !mc.player.isAlive()) {
+        if (mc.player == null || mc.level == null || !mc.player.isAlive() || mc.player.isRemoved()) {
             displayedCurrent = -1f;
             return;
         }
@@ -45,7 +45,7 @@ public class OriginEssenceHUD {
         OriginEssence essence = mc.player.getCapability(OriginEssenceCapability.ORIGIN_ESSENCE) .orElse(null);
         if (essence == null) {displayedCurrent = -1f; return;}
 
-        float trueCurrent = essence.getCurrent();
+        float trueCurrent = Math.max(0, Math.min(essence.getCurrent(), essence.getMax()));
         float max         = Math.max(1, essence.getMax()); // avoid /0
 
         if (!ClientEssenceHudState.shouldRender((int) trueCurrent, (int) max)) return;

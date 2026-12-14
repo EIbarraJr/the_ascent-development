@@ -36,7 +36,7 @@ public class ReinforcedAbilityHandler {
     /** Called on SERVER when the ability keybind packet arrives. */
     public static void tryToggle(ServerPlayer player) {
         if (player == null || player.level() == null) return;
-        if (player.isSpectator() || !player.isAlive()) return;
+        if (player.isSpectator() || !player.isAlive() || player.isRemoved()) return;
 
         long now = player.level().getGameTime();
         CompoundTag data = player.getPersistentData();
@@ -107,13 +107,18 @@ public class ReinforcedAbilityHandler {
     /** Call this every SERVER tick. */
     public static void serverTick(ServerPlayer player) {
         if (player == null || player.level() == null) return;
-        if (player.isSpectator() || !player.isAlive()) {
+        if (player.isSpectator() || !player.isAlive() || player.isRemoved()) {
             forceOff(player);
             return;
         }
 
         CompoundTag data = player.getPersistentData();
         if (!data.getBoolean(NBT_ACTIVE)) return;
+
+        if (!player.getCapability(OriginEssenceCapability.ORIGIN_ESSENCE).isPresent()) {
+            forceOff(player);
+            return;
+        }
 
         long now = player.level().getGameTime();
         long nextDrain = data.getLong(NBT_NEXT_DRAIN);
@@ -172,11 +177,9 @@ public class ReinforcedAbilityHandler {
         long now = player.level().getGameTime();
 
         // Tier-based cooldown: read tier at deactivation time (fallback tier=1 if missing)
-        int tier = 1;
-        try {
-            tier = AbilityScaling.clampTier(OriginEssenceCapability.OriginEssenceHelper.get(player).getAbilityTier(AbilityType.REINFORCED));
-            if (tier < 1) tier = 1;
-        } catch (Exception ignored) {}
+        int tier = player.getCapability(OriginEssenceCapability.ORIGIN_ESSENCE)
+                .map(ess -> Math.max(1, AbilityScaling.clampTier(ess.getAbilityTier(AbilityType.REINFORCED))))
+                .orElse(1);
 
         int cdTicks = AbilityScaling.reinforcedCooldown(tier);
         data.putLong(NBT_CD_END, now + cdTicks);
@@ -195,7 +198,9 @@ public class ReinforcedAbilityHandler {
         CompoundTag data = player.getPersistentData();
         if (!data.getBoolean(NBT_ACTIVE)) return;
         data.putBoolean(NBT_ACTIVE, false);
+        data.remove(NBT_NEXT_DRAIN);
         removeModifiers(player);
+        removeStatusIcon(player, ModEffects.REINFORCED.get());
     }
 
     // ===== Tiered modifiers =====

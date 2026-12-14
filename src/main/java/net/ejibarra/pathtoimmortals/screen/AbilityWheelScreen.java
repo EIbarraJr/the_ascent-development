@@ -155,6 +155,12 @@ public class AbilityWheelScreen extends Screen {
     // Mouse release selects, right click cancels
     @Override
     public boolean mouseReleased(double mouseX, double mouseY, int button) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null || mc.level == null || !mc.player.isAlive()
+                || mc.player.isRemoved() || mc.player.isSpectator()) {
+            this.onClose();
+            return true;
+        }
         if (button == 1) { // right click cancel
             this.onClose();
             return true;
@@ -169,7 +175,7 @@ public class AbilityWheelScreen extends Screen {
                 this.onClose();
                 return true;
             } else {
-                Minecraft.getInstance().player.playSound(SoundEvents.VILLAGER_NO, 0.8f, 1.0f);
+                mc.player.playSound(SoundEvents.VILLAGER_NO, 0.8f, 1.0f);
                 return true;
             }
         }
@@ -208,7 +214,7 @@ public class AbilityWheelScreen extends Screen {
 
     private int getTier(AbilityType type) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null) return 0;
+        if (mc.player == null || mc.level == null || mc.player.isRemoved()) return 0;
 
         return mc.player.getCapability(OriginEssenceCapability.ORIGIN_ESSENCE)
                 .map(cap -> cap.getAbilityTier(type)) // <- you add this in OriginEssence

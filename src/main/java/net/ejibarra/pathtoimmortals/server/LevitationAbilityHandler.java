@@ -2,6 +2,7 @@ package net.ejibarra.pathtoimmortals.server;
 
 import net.ejibarra.pathtoimmortals.effects.ModEffects;
 import net.ejibarra.pathtoimmortals.network.ModMessages;
+import net.ejibarra.pathtoimmortals.network.packet.AbilityType;
 import net.ejibarra.pathtoimmortals.network.packet.S2C_SyncOriginEssencePacket;
 import net.ejibarra.pathtoimmortals.origin.OriginEssenceCapability;
 import net.minecraft.ChatFormatting;
@@ -28,7 +29,7 @@ public class LevitationAbilityHandler {
     /** Call this on SERVER when the ability packet arrives. */
     public static void tryToggle(ServerPlayer player) {
         if (player == null || player.level() == null) return;
-        if (player.isSpectator() || !player.isAlive()) return;
+        if (player.isSpectator() || !player.isAlive() || player.isRemoved()) return;
 
         // If they are already creative flight capable (creative), this is redundant.
         if (player.isCreative()) {
@@ -68,6 +69,7 @@ public class LevitationAbilityHandler {
 
         // Must afford at least the first second
         player.getCapability(OriginEssenceCapability.ORIGIN_ESSENCE).ifPresent(ess -> {
+            if (ess.getAbilityTier(AbilityType.LEVITATION) < 1) return;
             int current = ess.getCurrent();
             int max = ess.getMax();
 
@@ -111,7 +113,7 @@ public class LevitationAbilityHandler {
         if (player == null || player.level() == null) return;
 
         // If they died/logged weirdly, force clean
-        if (!player.isAlive() || player.isSpectator()) {
+        if (!player.isAlive() || player.isSpectator() || player.isRemoved()) {
             forceOff(player);
             return;
         }
@@ -119,10 +121,15 @@ public class LevitationAbilityHandler {
         CompoundTag data = player.getPersistentData();
         if (!data.getBoolean(NBT_ACTIVE)) return;
 
+        if (player.getCapability(OriginEssenceCapability.ORIGIN_ESSENCE)
+                .map(ess -> ess.getAbilityTier(AbilityType.LEVITATION) < 1).orElse(true)) {
+            forceOff(player);
+            return;
+        }
+
         // If they switched to creative while active, just stop managing it
         if (player.isCreative()) {
-            // keep NBT clean
-            data.putBoolean(NBT_ACTIVE, false);
+            forceOff(player);
             return;
         }
 
@@ -219,6 +226,7 @@ public class LevitationAbilityHandler {
         if (!data.getBoolean(NBT_ACTIVE)) return;
 
         data.putBoolean(NBT_ACTIVE, false);
+        data.remove(NBT_NEXT_DRAIN);
         removeStatusIcon(player, ModEffects.FLIGHT_ACTIVE.get());
 
         if (!player.isCreative() && !player.isSpectator()) {
